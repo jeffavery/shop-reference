@@ -6,7 +6,7 @@ services:
     networks:
       - proxy
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ && wget -q --spider http://127.0.0.1/lib/keys.js && wget -q --spider http://127.0.0.1/lib/reference.js && wget -q --spider http://127.0.0.1/lib/depths.js && wget -q --spider http://127.0.0.1/reference.js && wget -q --spider http://127.0.0.1/depths.js"]
       interval: 30s
       timeout: 5s
       retries: 3
